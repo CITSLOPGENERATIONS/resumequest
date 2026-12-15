@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Quest — Build Your Career Adventure</title>
+  <style>
+    :root {
+      --ink: #17221d;
+      --muted: #68756f;
+      --cream: #f7f3e8;
+      --paper: #fffdf7;
+      --line: #d9d4c7;
+      --green: #1f6b4f;
+      --green-dark: #164d3a;
+      --lime: #b9d85b;
+      --gold: #f2b84b;
+      --red: #db684d;
+      --shadow: 0 18px 50px rgba(42, 55, 48, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(185, 216, 91, .18), transparent 24rem),
+        radial-gradient(circle at 90% 20%, rgba(242, 184, 75, .15), transparent 25rem),
+        var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px clamp(20px, 5vw, 72px);
+      background: rgba(247, 243, 232, .92);
+      border-bottom: 1px solid rgba(23, 34, 29, .08);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: white;
+      background: var(--green);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,.12);
+      font-size: 20px;
+    }
+
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    .score-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .score-value {
+      min-width: 72px;
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .coin {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #5d3a00;
+      box-shadow: inset 0 -3px 0 rgba(111, 62, 0, .2);
+      font-weight: 950;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 44px 0 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy, .level-card, .panel {
+      border: 1px solid rgba(23, 34, 29, .09);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 56px);
+      border-radius: 32px;
+      background: var(--green);
+      color: white;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -100px;
+      width: 280px;
+      height: 280px;
+      border: 32px solid rgba(185, 216, 91, .18);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: .92;
+      letter-spacing: -.055em;
+    }
+
+    .hero-copy p {
+      max-width: 600px;
+      margin: 0;
+      color: rgba(255,255,255,.78);
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    .level-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px;
+      border-radius: 32px;
+      background: var(--paper);
+    }
+
+    .level-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .level-number {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .level-name {
+      margin: 4px 0 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .rank-badge {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: var(--lime);
+      font-size: 32px;
+      transform: rotate(3deg);
+    }
+
+    .progress-track {
+      overflow: hidden;
+      height: 14px;
+      margin: 26px 0 10px;
+      border-radius: 999px;
+      background: #ebe7dc;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--lime));
+      transition: width .45s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: 24px;
+      background: var(--paper);
+    }
+
+    .panel-heading {
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-heading h2 {
+      margin: 0 0 5px;
+      font-size: 21px;
+      letter-spacing: -.02em;
+    }
+
+    .panel-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .quest-list {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .quest {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 13px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+
+    .quest:hover {
+      background: #f4f1e7;
+      transform: translateX(3px);
+    }
+
+    .quest.active {
+      border-color: rgba(31,107,79,.18);
+      background: #edf4eb;
+    }
+
+    .quest.done {
+      color: var(--muted);
+    }
+
+    .quest-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #ebe7dc;
+      font-size: 19px;
+    }
+
+    .quest.active .quest-icon { background: var(--lime); }
+    .quest.done .quest-icon { background: var(--green); color: white; }
+
+    .quest-title {
+      display: block;
+      margin-bottom: 3px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .quest-reward {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .quest-status {
+      color: var(--green);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 28px;
+    }
+
+    .form-panel {
+      padding: 30px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .form-header h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      letter-spacing: -.03em;
+    }
+
+    .form-header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .reward-pill {
+      flex: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff1c9;
+      color: #754900;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #43514b;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      background: #fdfbf5;
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input { height: 48px; padding: 0 14px; }
+    textarea { min-height: 118px; resize: vertical; padding: 13px 14px; line-height: 1.5; }
+
+    input:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(31,107,79,.12);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .tip {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .primary-button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 19px;
+      background: var(--green);
+      color: white;
+      font-weight: 850;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,.18);
+      transition: transform .15s, background .15s;
+    }
+
+    .primary-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .primary-button:active { transform: translateY(1px); }
+
+    .preview-panel {
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #f1eee4;
+    }
+
+    .preview-toolbar strong { font-size: 13px; }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #65a262;
+      box-shadow: 0 0 0 4px rgba(101,162,98,.15);
+    }
+
+    .resume-preview {
+      min-height: 360px;
+      padding: clamp(28px, 6vw, 54px);
+      background: white;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .resume-name {
+      margin: 0 0 6px;
+      font-size: clamp(30px, 5vw, 47px);
+      letter-spacing: -.04em;
+    }
+
+    .resume-contact {
+      margin: 0 0 26px;
+      color: #5e6964;
+      font-family: Inter, ui-sans-serif, sans-serif;
+      font-size: 13px;
+    }
+
+    .resume-section {
+      margin-top: 22px;
+    }
+
+    .resume-section h3 {
+      margin: 0 0 9px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--green);
+      font-family: Inter, ui-sans-serif, sans-serif;
+      font-size: 12px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .resume-section p {
+      margin: 0;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .empty { color: #98a19d; font-style: italic; }
+
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .shop-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border: 1px solid rgba(23,34,29,.09);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(42,55,48,.08);
+    }
+
+    .shop-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--accent, var(--green));
+    }
+
+    .shop-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--accent, var(--green)) 22%, white);
+      font-size: 22px;
+    }
+
+    .shop-card h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .shop-card p {
+      min-height: 60px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .shop-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .level-tag {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .buy-button {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 11px;
+      background: white;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .buy-button:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+    .buy-button:disabled { cursor: not-allowed; opacity: .48; }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      font-weight: 750;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .confetti {
+      position: fixed;
+      z-index: 30;
+      width: 10px;
+      height: 18px;
+      pointer-events: none;
+      animation: fall 1.1s ease-in forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translate(var(--x), 110vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 860px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .shop { grid-template-columns: 1fr; }
+      .shop-card p { min-height: 0; }
+    }
+
+    @media (max-width: 560px) {
+      main { width: min(100% - 24px, 1180px); padding-top: 24px; }
+      .topbar { padding: 10px 14px; }
+      .brand span:last-child { display: none; }
+      .score-label { display: none; }
+      .hero-copy { padding: 32px 24px; border-radius: 24px; }
+      h1 { font-size: 48px; }
+      .level-card, .form-panel { padding: 24px 20px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .form-actions { align-items: stretch; flex-direction: column; }
+      .primary-button { width: 100%; }
+      .form-header { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Resume Quest</span>
+    </div>
+    <div class="scoreboard" aria-label="Career points">
+      <span class="score-label">Career points</span>
+      <span id="score" class="score-value">0</span>
+      <span class="coin" aria-hidden="true">✦</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Your career adventure begins</p>
+        <h1>Turn your story into a resume.</h1>
+        <p>Complete quests, earn career points, and unlock upgrades that make every section easier. Your progress saves automatically on this device.</p>
+      </div>
+      <div class="level-card">
+        <div>
+          <div class="level-top">
+            <div>
+              <div class="level-number" id="level-number">Level 1</div>
+              <p class="level-name" id="level-name">Rookie</p>
+            </div>
+            <div class="rank-badge" id="rank-badge" aria-hidden="true">🌱</div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-text">0 / 6 quests</span>
+            <span id="progress-percent">0%</span>
+          </div>
+        </div>
+        <div class="tip">Complete the six resume quests to finish your career build.</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="panel-heading">
+          <h2>Resume Quests</h2>
+          <p>Choose a quest and complete it to earn points.</p>
+        </div>
+        <div id="quest-list" class="quest-list"></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="panel form-panel">
+          <div class="form-header">
+            <div>
+              <h2 id="form-title">Identity</h2>
+              <p id="form-description">Set up the basics so recruiters know who you are.</p>
+            </div>
+            <span id="reward-pill" class="reward-pill">+100 points</span>
+          </div>
+          <form id="quest-form">
+            <div id="field-grid" class="field-grid"></div>
+            <div class="form-actions">
+              <span id="form-tip" class="tip">Tip: Use a professional email address.</span>
+              <button type="submit" class="primary-button">Complete quest +100</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="preview-toolbar">
+            <strong><span class="live-dot"></span>Live Resume Preview</strong>
+            <span class="tip">Updates as you type</span>
+          </div>
+          <article id="resume-preview" class="resume-preview">
+            <h2 id="preview-name" class="resume-name">Your Name</h2>
+            <p id="preview-contact" class="resume-contact empty">Your contact details will appear here</p>
+            <div id="preview-sections"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="shop-title">
+      <div class="panel-heading" style="border:0; padding: 40px 0 16px;">
+        <h2 id="shop-title" style="font-size:28px;">Upgrade Shop</h2>
+        <p>Spend career points to boost your quest rewards and earn passive points.</p>
+      </div>
+      <div id="shop" class="shop"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const quests = [
+      {
+        id: "identity",
+        icon: "✦",
+        title: "Identity",
+        description: "Set up the basics so recruiters know who you are.",
+        reward: 100,
+        tip: "Use a professional email address.",
+        fields: [
+          { name: "name", label: "Full name", placeholder: "Jordan Lee", required: true },
+          { name: "email", label: "Email", placeholder: "jordan@example.com", type: "email", required: true },
+          { name: "phone", label: "Phone", placeholder: "(555) 123-4567" },
+          { name: "location", label: "Location", placeholder: "Austin, TX" }
+        ]
+      },
+      {
+        id: "summary",
+        icon: "✎",
+        title: "Career Summary",
+        description: "Capture your strengths and the value you bring.",
+        reward: 125,
+        tip: "Aim for 2–3 concise sentences focused on impact.",
+        fields: [
+          { name: "summary", label: "Professional summary", placeholder: "Creative problem-solver with...", full: true, required: true }
+        ]
+      },
+      {
+        id: "experience",
+        icon: "⚡",
+        title: "Experience",
+        description: "Show the work you've done and the impact you've made.",
+        reward: 175,
+        tip: "Start bullets with strong action verbs.",
+        fields: [
+          { name: "role", label: "Most recent role", placeholder: "Product Designer", required: true },
+          { name: "company", label: "Company", placeholder: "Northstar Labs", required: true },
+          { name: "dates", label: "Dates", placeholder: "2022 – Present" },
+          { name: "highlights", label: "Highlights", placeholder: "Led a redesign that increased...", full: true, required: true }
+        ]
+      },
+      {
+        id: "education",
+        icon: "◆",
+        title: "Education",
+        description: "Add your education, training, or certifications.",
+        reward: 125,
+        tip: "Include relevant coursework or honors if they add value.",
+        fields: [
+          { name: "school", label: "School", placeholder: "University of Example", required: true },
+          { name: "degree", label: "Degree / Certificate", placeholder: "B.A. in Design", required: true },
+          { name: "educationDates", label: "Dates", placeholder: "2018 – 2022" },
+          { name: "educationDetails", label: "Details", placeholder: "Honors, coursework, activities...", full: true }
+        ]
+      },
+      {
+        id: "skills",
+        icon: "⌘",
+        title: "Skills",
+        description: "List the tools and abilities that make you stand out.",
+        reward: 150,
+        tip: "Separate skills with commas and prioritize relevant ones.",
+        fields: [
+          { name: "skills", label: "Skills", placeholder: "Figma, User Research, Prototyping", full: true, required: true }
+        ]
+      },
+      {
+        id: "extras",
+        icon: "★",
+        title: "Extra Achievements",
+        description: "Add projects, volunteering, or other wins.",
+        reward: 150,
+        tip: "Choose achievements that support your target role.",
+        fields: [
+          { name: "extras", label: "Projects / Achievements", placeholder: "Built a community app used by...", full: true, required: true }
+        ]
+      }
+    ];
+
+    const upgrades = [
+      {
+        id: "multiplier",
+        icon: "✦",
+        name: "Point Amplifier",
+        description: "Multiply every quest reward by 25%.",
+        baseCost: 150,
+        accent: "#f2b84b",
+        max: 5
+      },
+      {
+        id: "passive",
+        icon: "⏱",
+        name: "Momentum Engine",
+        description: "Earn 1 point every 5 seconds while the game is open.",
+        baseCost: 225,
+        accent: "#1f6b4f",
+        max: 5
+      },
+      {
+        id: "bonus",
+        icon: "↑",
+        name: "Finish Line Boost",
+        description: "Add a 50-point bonus to every completed quest.",
+        baseCost: 300,
+        accent: "#db684d",
+        max: 3
+      }
+    ];
+
+    const defaultState = {
+      points: 0,
+      completed: {},
+      values: {},
+      upgrades: { multiplier: 0, passive: 0, bonus: 0 },
+      activeQuest: "identity"
+    };
+
+    const saved = localStorage.getItem("resumeQuestState");
+    let state = saved ? { ...defaultState, ...JSON.parse(saved) } : { ...defaultState };
+    state.completed = state.completed || {};
+    state.values = state.values || {};
+    state.upgrades = { ...defaultState.upgrades, ...(state.upgrades || {}) };
+
+    const scoreEl = document.getElementById("score");
+    const questList = document.getElementById("quest-list");
+    const fieldGrid = document.getElementById("field-grid");
+    const questForm = document.getElementById("quest-form");
+    const formTitle = document.getElementById("form-title");
+    const formDescription = document.getElementById("form-description");
+    const rewardPill = document.getElementById("reward-pill");
+    const formTip = document.getElementById("form-tip");
+    const previewName = document.getElementById("preview-name");
+    const previewContact = document.getElementById("preview-contact");
+    const previewSections = document.getElementById("preview-sections");
+    const shopEl = document.getElementById("shop");
+    const toastEl = document.getElementById("toast");
+
+    function save() {
+      localStorage.setItem("resumeQuestState", JSON.stringify(state));
+    }
+
+    function getReward(quest) {
+      const multiplier = 1 + state.upgrades.multiplier * .25;
+      const bonus = state.upgrades.bonus * 50;
+      return Math.round(quest.reward * multiplier + bonus);
+    }
+
+    function formatNumber(number) {
+      return Math.floor(number).toLocaleString();
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function confetti() {
+      const colors = ["#f2b84b", "#b9d85b", "#1f6b4f", "#db684d"];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.top = "-30px";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--x", `${(Math.random() - .5) * 220}px`);
+        piece.style.animationDelay = `${Math.random() * .18}s`;
+        document.body.append(piece);
+        setTimeout(() => piece.remove(), 1500);
+      }
+    }
+
+    function renderQuests() {
+      questList.innerHTML = "";
+      quests.forEach((quest) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quest";
+        if (state.activeQuest === quest.id) button.classList.add("active");
+        if (state.completed[quest.id]) button.classList.add("done");
+        button.dataset.quest = quest.id;
+        button.innerHTML = `
+          <span class="quest-icon">${state.completed[quest.id] ? "✓" : quest.icon}</span>
+          <span>
+            <span class="quest-title">${quest.title}</span>
+            <span class="quest-reward">${state.completed[quest.id] ? "Quest complete" : `Reward +${getReward(quest)} pts`}</span>
+          </span>
+          <span class="quest-status">${state.completed[quest.id] ? "✓" : "›"}</span>
+        `;
+        button.addEventListener("click", () => selectQuest(quest.id));
+        questList.append(button);
+      });
+    }
+
+    function selectQuest(id) {
+      state.activeQuest = id;
+      save();
+      renderQuests();
+      renderForm();
+    }
+
+    function renderForm() {
+      const quest = quests.find(item => item.id === state.activeQuest) || quests[0];
+      formTitle.textContent = quest.title;
+      formDescription.textContent = quest.description;
+      rewardPill.textContent = `+${getReward(quest)} points`;
+      formTip.textContent = `Tip: ${quest.tip}`;
+      fieldGrid.innerHTML = "";
+
+      quest.fields.forEach(field => {
+        const wrapper = document.createElement("div");
+        wrapper.className = `field${field.full ? " full" : ""}`;
+        const label = document.createElement("label");
+        label.htmlFor = `field-${field.name}`;
+        label.textContent = field.label;
+        const input = field.name === "summary" || field.name === "highlights" ||
+          field.name === "educationDetails" || field.name === "skills" || field.name === "extras"
+          ? document.createElement("textarea")
+          : document.createElement("input");
+        input.id = `field-${field.name}`;
+        input.name = field.name;
+        input.placeholder = field.placeholder;
+        input.value = state.values[field.name] || "";
+        if (field.type) input.type = field.type;
+        if (field.required) input.required = true;
+        input.addEventListener("input", () => {
+          state.values[field.name] = input.value;
+          save();
+          renderPreview();
+        });
+        wrapper.append(label, input);
+        fieldGrid.append(wrapper);
+      });
+
+      const submit = questForm.querySelector("button");
+      submit.textContent = state.completed[quest.id] ? "Quest complete — replay +" + getReward(quest) : `Complete quest +${getReward(quest)}`;
+    }
+
+    function setText(el, value, fallback) {
+      el.textContent = value || fallback;
+      el.classList.toggle("empty", !value);
+    }
+
+    function renderPreview() {
+      const v = state.values;
+      setText(previewName, v.name, "Your Name");
+      const contactParts = [v.email, v.phone, v.location].filter(Boolean);
+      setText(previewContact, contactParts.join("  •  "), "Your contact details will appear here");
+      previewSections.innerHTML = "";
+
+      const sections = [
+        ["Career Summary", v.summary],
+        ["Experience", [v.role, v.company, v.dates, v.highlights].filter(Boolean).join("\n")],
+        ["Education", [v.school, v.degree, v.educationDates, v.educationDetails].filter(Boolean).join("\n")],
+        ["Skills", v.skills],
+        ["Extra Achievements", v.extras]
+      ];
+
+      sections.forEach(([title, content]) => {
+        if (!content) return;
+        const section = document.createElement("section");
+        section.className = "resume-section";
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        const text = document.createElement("p");
+        text.textContent = content;
+        section.append(heading, text);
+        previewSections.append(section);
+      });
+    }
+
+    function renderShop() {
+      shopEl.innerHTML = "";
+      upgrades.forEach(upgrade => {
+        const level = state.upgrades[upgrade.id] || 0;
+        const cost = upgrade.baseCost * (level + 1);
+        const card = document.createElement("article");
+        card.className = "shop-card";
+        card.style.setProperty("--accent", upgrade.accent);
+        card.innerHTML = `
+          <div class="shop-icon">${upgrade.icon}</div>
+          <h3>${upgrade.name}</h3>
+          <p>${upgrade.description}</p>
+          <div class="shop-bottom">
+            <span class="level-tag">Level ${level} / ${upgrade.max}</span>
+            <button type="button" class="buy-button">${level >= upgrade.max ? "MAXED" : `Buy · ${cost} pts`}</button>
+          </div>
+        `;
+        const button = card.querySelector("button");
+        button.disabled = level >= upgrade.max || state.points < cost;
+        button.addEventListener("click", () => buyUpgrade(upgrade.id));
+        shopEl.append(card);
+      });
+    }
+
+    function buyUpgrade(id) {
+      const upgrade = upgrades.find(item => item.id === id);
+      const level = state.upgrades[id] || 0;
+      if (level >= upgrade.max) return;
+      const cost = upgrade.baseCost * (level + 1);
+      if (state.points < cost) {
+        showToast(`You need ${cost - state.points} more points.`);
+        return;
+      }
+      state.points -= cost;
+      state.upgrades[id] = level + 1;
+      save();
+      renderAll();
+      showToast(`${upgrade.name} upgraded to level ${level + 1}!`);
+    }
+
+    function renderProgress() {
+      const completedCount = quests.filter(q => state.completed[q.id]).length;
+      const percent = Math.round(completedCount / quests.length * 100);
+      document.getElementById("progress-text").textContent = `${completedCount} / ${quests.length} quests`;
+      document.getElementById("progress-percent").textContent = `${percent}%`;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+
+      const levels = [
+        [0, "Rookie", "🌱"],
+        [2, "Pathfinder", "🧭"],
+        [4, "Career Crafter", "⚒"],
+        [6, "Resume Hero", "🏆"]
+      ];
+      const level = levels.reduce((best, item) => completedCount >= item[0] ? item : best, levels[0]);
+      document.getElementById("level-number").textContent = `Level ${levels.indexOf(level) + 1}`;
+      document.getElementById("level-name").textContent = level[1];
+      document.getElementById("rank-badge").textContent = level[2];
+    }
+
+    function renderAll() {
+      scoreEl.textContent = formatNumber(state.points);
+      renderQuests();
+      renderForm();
+      renderPreview();
+      renderShop();
+      renderProgress();
+    }
+
+    questForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const quest = quests.find(item => item.id === state.activeQuest);
+      const missing = quest.fields.find(field => field.required && !state.values[field.name]?.trim());
+      if (missing) {
+        document.getElementById(`field-${missing.name}`).focus();
+        showToast(`Add your ${missing.label.toLowerCase()} first.`);
+        return;
+      }
+
+      const reward = getReward(quest);
+      state.points += reward;
+      const wasComplete = state.completed[quest.id];
+      state.completed[quest.id] = true;
+      save();
+      renderAll();
+      showToast(wasComplete ? `Quest replayed! +${reward} points` : `Quest complete! +${reward} points`);
+      confetti();
+    });
+
+    setInterval(() => {
+      const passiveLevel = state.upgrades.passive || 0;
+      if (!passiveLevel) return;
+      state.points += passiveLevel;
+      save();
+      scoreEl.textContent = formatNumber(state.points);
+      renderShop();
+    }, 5000);
+
+    renderAll();
+  </script>
+</body>
+</html>
